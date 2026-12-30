@@ -1,7 +1,8 @@
 name: Release
+# Tags are Factorio versions: 2.1.28. A fix to the tool for the same game version gets 2.1.28-1.
 on:
   push:
-    tags: ["v*"]
+    tags: ["[0-9]*"]
   workflow_call:
     inputs:
       tag:
@@ -37,7 +38,7 @@ jobs:
           set -euo pipefail
           bin=target/${{ matrix.target }}/release/factorio-docs${{ matrix.ext }}
           "$bin" status
-          "$bin" --version | grep -qxF "factorio-docs ${TAG#v}"
+          "$bin" --version | grep -qxF "factorio-docs $TAG"
           cp "$bin" factorio-docs-${{ matrix.target }}${{ matrix.ext }}
       - uses: actions/upload-artifact@v4
         with:
@@ -59,6 +60,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          game=$(jq -r .application_version data/runtime-api.json)
           (cd dist && sha256sum factorio-docs-* > SHA256SUMS)
-          gh release create "$TAG" dist/* --verify-tag --title "$TAG (Factorio $game)" --notes "Docs for Factorio $game. Changes: see CHANGELOG.md."
+          gh release create "$TAG" dist/* --verify-tag --title "Factorio $TAG" --notes "Docs for Factorio ${TAG%%-*}. Changes: see CHANGELOG.md."

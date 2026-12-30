@@ -15,11 +15,11 @@ esac
 bin="$root/bin/factorio-docs-$version$ext"
 if [ ! -x "$bin" ]; then
   name="factorio-docs-$target$ext"
-  url="https://github.com/StevenLi-phoenix/factorio-docs-skill/releases/download/v$version"
+  url="https://github.com/StevenLi-phoenix/factorio-docs-skill/releases/download/$version"
   mkdir -p "$root/bin"
   tmp=$(mktemp -d "$root/bin/tmp.XXXXXX")
   trap 'rm -rf "$tmp"' EXIT
-  echo "Downloading $name v$version ..." >&2
+  echo "Downloading $name $version ..." >&2
   curl -fsSL --retry 2 -o "$tmp/$name" "$url/$name"
   curl -fsSL --retry 2 -o "$tmp/SHA256SUMS" "$url/SHA256SUMS"
   want=$(awk -v n="$name" '$2 == n || $2 == "*" n { print $1 }' "$tmp/SHA256SUMS")

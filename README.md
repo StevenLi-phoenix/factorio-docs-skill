@@ -45,11 +45,18 @@ factorio-docs search --exact --verbose WaitCondition
 
 ## Staying current
 
-- A GitHub Actions job checks for a new Factorio version every day. When there is one, it downloads the official API files, runs the tests against them, commits them and publishes a release.
+- A GitHub Actions job checks for a new Factorio version every day. When there is one, it downloads the official API files, runs the tests against them, commits them and publishes a release tagged with the game version, such as `2.1.28`.
 - An installed copy does not have to wait for that. `factorio-docs update` fetches newer docs straight from `lua-api.factorio.com`; the skill does this at most once a day. Without a network the built-in docs keep working.
 - Downloads go to `~/.cache/factorio-docs`; set `FACTORIO_DOCS_DATA` to move them.
 
-It follows the latest version, including experimental releases.
+Every release is tagged with its game version. Two more tags move along with Factorio's own channels:
+
+| Tag | Points to |
+|---|---|
+| `latest` | the newest game version, experimental ones included |
+| `stable` | the version Factorio currently calls stable |
+
+An installed copy follows the newest version, experimental ones included.
 
 ## License and credits
 
