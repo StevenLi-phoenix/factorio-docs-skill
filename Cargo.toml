@@ -1,0 +1,17 @@
+[package]
+name = "factorio-docs"
+version = "0.2.0"
+edition = "2024"
+description = "Offline search over the Factorio runtime and prototype API docs"
+license = "MIT"
+repository = "https://github.com/StevenLi-phoenix/factorio-docs-skill"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+rust-stemmers = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+ureq = "3"
+
+[profile.release]
+strip = true
+lto = "thin"

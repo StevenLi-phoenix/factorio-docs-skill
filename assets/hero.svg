@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-label="factorio-docs: API pages ride a conveyor belt into a machine that answers a search">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1712"/><stop offset="1" stop-color="#2c2117"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#d9741a"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ff9f2e" stop-opacity=".45"/><stop offset="1" stop-color="#ff9f2e" stop-opacity="0"/></radialGradient>
+    <pattern id="belt" width="36" height="52" patternUnits="userSpaceOnUse"><rect width="36" height="52" fill="#3a332b"/><path d="M8 6 22 26 8 46" fill="none" stroke="#e8b83a" stroke-width="5"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="36 0" dur="1.2s" repeatCount="indefinite"/></pattern>
+    <clipPath id="run"><rect x="0" y="180" width="468" height="150"/></clipPath>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <text x="48" y="82" font-size="54" font-weight="800" fill="#fff4e2">factorio-docs</text>
+  <text x="50" y="118" font-size="21" fill="#d9c4a5">The whole Factorio modding API, searchable offline</text>
+  <rect x="0" y="276" width="480" height="52" fill="url(#belt)"/>
+  <path d="M0 274H480M0 330H480" stroke="#6b5d4c" stroke-width="5"/>
+  <g clip-path="url(#run)" font-size="15" font-weight="700" fill="#2c2117">
+    <g><animateTransform attributeName="transform" type="translate" from="0 0" to="504 0" dur="16.8s" repeatCount="indefinite"/>
+      <g transform="translate(-336)"><path d="M-126 196h94l22 22v78h-116z" fill="#f6ead5"/><path d="M-32 196v22h22z" fill="#cdb892"/><path d="M-112 246h86M-112 262h70M-112 278h80" stroke="#b9a583" stroke-width="5"/><text x="-112" y="232">class</text></g>
+      <g transform="translate(-168)"><path d="M-126 196h94l22 22v78h-116z" fill="#dff0ea"/><path d="M-32 196v22h22z" fill="#a7cdbf"/><path d="M-112 246h86M-112 262h70M-112 278h80" stroke="#93b9ab" stroke-width="5"/><text x="-112" y="232">event</text></g>
+      <g transform="translate(0)"><path d="M-126 196h94l22 22v78h-116z" fill="#f3dccd"/><path d="M-32 196v22h22z" fill="#d3a98f"/><path d="M-112 246h86M-112 262h70M-112 278h80" stroke="#c59b81" stroke-width="5"/><text x="-112" y="232">prototype</text></g>
+      <g transform="translate(168)"><path d="M-126 196h94l22 22v78h-116z" fill="#f6ead5"/><path d="M-32 196v22h22z" fill="#cdb892"/><path d="M-112 246h86M-112 262h70M-112 278h80" stroke="#b9a583" stroke-width="5"/><text x="-112" y="232">class</text></g>
+      <g transform="translate(336)"><path d="M-126 196h94l22 22v78h-116z" fill="#dff0ea"/><path d="M-32 196v22h22z" fill="#a7cdbf"/><path d="M-112 246h86M-112 262h70M-112 278h80" stroke="#93b9ab" stroke-width="5"/><text x="-112" y="232">event</text></g>
+      <g transform="translate(504)"><path d="M-126 196h94l22 22v78h-116z" fill="#f3dccd"/><path d="M-32 196v22h22z" fill="#d3a98f"/><path d="M-112 246h86M-112 262h70M-112 278h80" stroke="#c59b81" stroke-width="5"/><text x="-112" y="232">prototype</text></g>
+    </g>
+  </g>
+  <circle cx="556" cy="250" r="165" fill="url(#glow)"/>
+  <rect x="462" y="164" width="188" height="178" rx="16" fill="url(#m)" stroke="#8a4510" stroke-width="5"/>
+  <rect x="452" y="232" width="24" height="106" rx="5" fill="#3a332b"/>
+  <circle cx="556" cy="246" r="52" fill="#2c2117" stroke="#8a4510" stroke-width="5"/>
+  <circle cx="548" cy="238" r="22" fill="none" stroke="#ffd58a" stroke-width="8"/><path d="m564 254 20 20" stroke="#ffd58a" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="488" cy="190" r="8" fill="#7dffa0"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
+  <path d="M652 250h36" stroke="#ffb347" stroke-width="8" stroke-linecap="round"/>
+  <rect x="692" y="56" width="468" height="288" rx="14" fill="#100d0a" stroke="#5b4a37" stroke-width="3"/>
+  <circle cx="716" cy="80" r="6" fill="#ff6b5e"/><circle cx="736" cy="80" r="6" fill="#ffc04d"/><circle cx="756" cy="80" r="6" fill="#5fd068"/>
+  <g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="16">
+    <text x="714" y="122" fill="#ffb347">$ <tspan fill="#fff4e2">factorio-docs search LuaEntity.damage</tspan></text>
+    <text x="714" y="162" fill="#7dd3b0">[method] <tspan fill="#fff4e2">LuaEntity:damage(</tspan></text>
+    <text x="738" y="188" fill="#e9d9bf">damage: <tspan fill="#8fc7ff">float</tspan>, force: <tspan fill="#8fc7ff">ForceID</tspan>,</text>
+    <text x="738" y="214" fill="#e9d9bf">type?: <tspan fill="#8fc7ff">DamageTypeID</tspan>, …</text>
+    <text x="714" y="240" fill="#fff4e2">) -> <tspan fill="#8fc7ff">float</tspan></text>
+    <text x="738" y="266" fill="#a8967c">Damages the entity.</text>
+    <text x="714" y="312" fill="#ffb347">$ <tspan fill="#fff4e2">_<animate attributeName="opacity" values="1;1;0;0" dur="1.1s" repeatCount="indefinite"/></tspan></text>
+  </g>
+</svg>

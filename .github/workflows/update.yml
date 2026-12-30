@@ -1,0 +1,46 @@
+name: Update docs
+# Looks for a new Factorio version every day. If there is one: download, test, commit, release.
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+concurrency: update-docs
+permissions:
+  contents: write
+  actions: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.docs.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      # GitHub stops schedules in repositories without commits for 60 days; this resets the clock
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: rustup update stable --no-self-update && rustup default stable
+      - id: docs
+        run: |
+          set -euo pipefail
+          cargo run --locked --quiet -- update --into data
+          if git diff --quiet -- data; then echo "No new version"; exit 0; fi
+          game=$(jq -r .application_version data/runtime-api.json)
+          old=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
+          new="${old%.*}.$(( ${old##*.} + 1 ))"
+          sed -i "0,/^version = \"$old\"/s//version = \"$new\"/" Cargo.toml
+          cargo update --workspace --quiet
+          sed -i "0,/^## /s//## [$new] - $(date -u +%F)\n\n- Docs updated to Factorio $game.\n\n## /" CHANGELOG.md
+          cargo test --locked
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "data: Factorio $game (v$new)"
+          git tag "v$new"
+          git push --atomic origin HEAD:main "v$new"
+          echo "tag=v$new" >> "$GITHUB_OUTPUT"
+  release:
+    needs: update
+    if: needs.update.outputs.tag != ''
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.update.outputs.tag }}

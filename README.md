@@ -1,68 +1,58 @@
-![factorio-docs-skill banner](./banner.png)
+![factorio-docs: API pages ride a conveyor belt into a machine that answers a search](./assets/hero.svg)
 
-# factorio-docs-skill
+# factorio-docs
 
-An **Agent Skill** that gives AI agents offline access to the full **Factorio Lua API** — 4,195 indexed entries (classes, methods, attributes, events, concepts, defines) with BM25-ranked search. No network needed at query time.
+Look up any class, event, define or prototype field of the Factorio modding API from the terminal, or let your coding agent do it. Answers match the current game version, so an agent stops guessing at functions that were renamed two versions ago. It works offline and follows new Factorio releases by itself.
 
-## How it works
-
+```console
+$ factorio-docs search LuaEntity.damage
+[method] LuaEntity:damage(cause?: LuaEntity, damage: float, force: ForceID, source?: LuaEntity, type?: DamageTypeID) -> float
+  Damages the entity.
+  ...
 ```
-runtime-api.json  →  SQLite FTS5 Index  →  BM25 Search  →  Agent Context
-  (one-time fetch)     (build_index.py)    (search.py)
-```
 
-Queries hit the local `docs.db` (1.7 MB, pre-built). Network is only used when you explicitly run `update.py` to check for a new Factorio version.
+## Install
 
-## Usage
+**As a Claude Code skill** (needs `bash`; on Windows, Git Bash):
 
 ```bash
-# Full-text search (BM25, porter stemming)
-python3 scripts/search.py "inventory insert"
-
-# Filter by kind: class · method · attribute · event · concept · define
-python3 scripts/search.py --kind event "player built"
-python3 scripts/search.py --kind method "fluid temperature"
-
-# Exact name lookup (case-insensitive)
-python3 scripts/search.py --exact LuaEntity
-python3 scripts/search.py --exact on_built_entity
-
-# All members of a class
-python3 scripts/search.py --parent LuaEntity --kind method
-
-# More results / full body
-python3 scripts/search.py --top 30 --verbose "circuit network signal"
+git clone https://github.com/StevenLi-phoenix/factorio-docs-skill ~/.claude/skills/factorio-docs
 ```
 
-## Index maintenance
+The first use downloads the binary for your system and checks its SHA-256.
 
-The pre-built index covers **Factorio 2.0.76 / API v6**. To update after a game version bump:
+**As a command-line tool**: take the file for your system from [Releases](https://github.com/StevenLi-phoenix/factorio-docs-skill/releases/latest) (Windows x64, macOS, Linux; one file, no dependencies), or build it:
 
 ```bash
-python3 scripts/update.py   # fetches only if remote version changed
+cargo install --git https://github.com/StevenLi-phoenix/factorio-docs-skill
 ```
 
-## Scripts
-
-| Script | Purpose |
-|--------|---------|
-| `scripts/search.py` | Query the local index (offline) |
-| `scripts/build_index.py` | Build `references/docs.db` from JSON |
-| `scripts/fetch_api.py` | Download `runtime-api.json` |
-| `scripts/update.py` | Version-aware update (fetch + rebuild if changed) |
-
-## Index stats
-
-| Kind | Count |
-|------|-------|
-| classes + methods + attributes | 3,411 |
-| events | 219 |
-| concepts | 418 |
-| defines | 147 |
-| **total** | **4,195** |
-
-## Tests
+## Search
 
 ```bash
-python3 -m pytest tests/test_e2e.py -v   # 31 E2E tests, ~1s
+factorio-docs search space platform damage         # by words; entries with all of them come first
+factorio-docs search WaitCondition                 # an exact name is always the first result
+factorio-docs search LuaEntity.damage              # one member, inherited ones too
+factorio-docs search --parent LuaEntity fluid      # members of a class or prototype, filtered
+factorio-docs search --kind event player built     # one kind only
+factorio-docs search --exact --verbose WaitCondition
 ```
+
+| Stage | Kinds |
+|---|---|
+| Runtime (control) | `class` `method` `attribute` `event` `concept` `define` `global` |
+| Prototype (data) | `prototype` `type` `property` |
+
+## Staying current
+
+- A GitHub Actions job checks for a new Factorio version every day. When there is one, it downloads the official API files, runs the tests against them, commits them and publishes a release.
+- An installed copy does not have to wait for that. `factorio-docs update` fetches newer docs straight from `lua-api.factorio.com`; the skill does this at most once a day. Without a network the built-in docs keep working.
+- Downloads go to `~/.cache/factorio-docs`; set `FACTORIO_DOCS_DATA` to move them.
+
+It follows the latest version, including experimental releases.
+
+## License and credits
+
+The code is under the [MIT license](LICENSE). The API files in `data/` are © Wube Software Ltd., redistributed under [their documentation license](data/LICENSE). This is an unofficial project, not affiliated with Wube.
+
+Planning and direction: Steven Li. Code, tests and banner: Claude Opus 5.6.
