@@ -49,12 +49,12 @@ factorio-docs search --exact --verbose WaitCondition
 - An installed copy does not have to wait for that. `factorio-docs update` fetches newer docs straight from `lua-api.factorio.com`; the skill does this at most once a day. Without a network the built-in docs keep working.
 - Downloads go to `~/.cache/factorio-docs`; set `FACTORIO_DOCS_DATA` to move them.
 
-Every release is tagged with its game version. Two more tags move along with Factorio's own channels:
+Every release is tagged with its game version. Versions that Factorio still calls experimental are marked as pre-releases, and become the "Latest" release once Factorio declares them stable. Two more tags move along with Factorio's own channels:
 
 | Tag | Points to |
 |---|---|
-| `latest` | the newest game version, experimental ones included |
 | `stable` | the version Factorio currently calls stable |
+| `experimental` | the newest version; the same as `stable` when no newer one is out |
 
 An installed copy follows the newest version, experimental ones included.
 

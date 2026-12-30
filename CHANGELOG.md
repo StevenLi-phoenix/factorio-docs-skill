@@ -9,7 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions are Factorio v
 - Prototype docs (data stage): prototypes, types and their properties.
 - Global objects and functions, inherited members, `Owner.member` lookup.
 - Daily GitHub Actions job that picks up new Factorio versions, tests them and publishes a release.
-- Moving tags `latest` and `stable` that follow Factorio's own channels.
+- Moving tags `stable` and `experimental` that follow Factorio's own channels; experimental versions are pre-releases.
 - `status --auto-update`: the installed tool also fetches newer docs itself, at most once a day.
 
 ### Changed
