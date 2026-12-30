@@ -2,6 +2,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.2.1] - 2026-12-30
+
+- Docs updated to Factorio 2.1.28.
+
 ## [0.2.0] - 2026-12-30
 
 ### Added
