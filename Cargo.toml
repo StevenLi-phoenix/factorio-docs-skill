@@ -1,6 +1,6 @@
 [package]
 name = "factorio-docs"
-version = "2.1.28"
+version = "2.1.28-1"
 edition = "2024"
 description = "Offline search over the Factorio runtime and prototype API docs"
 license = "MIT"

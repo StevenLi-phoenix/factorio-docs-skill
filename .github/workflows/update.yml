@@ -1,4 +1,6 @@
 name: Update docs
+# GitHub refuses to let Actions tag a commit whose workflow files differ from main,
+# so the logic lives in ci/ and these workflow files should rarely change.
 # Looks for a new Factorio version every day. If there is one: download, test, commit, release.
 on:
   schedule:
@@ -21,23 +23,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - run: rustup update stable --no-self-update && rustup default stable
       - id: docs
-        run: |
-          set -euo pipefail
-          cargo run --locked --quiet -- update --into data
-          if git diff --quiet -- data; then echo "No new version"; exit 0; fi
-          # The version and the tag are the Factorio version
-          new=$(jq -r .application_version data/runtime-api.json)
-          old=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
-          sed -i "0,/^version = \"$old\"/s//version = \"$new\"/" Cargo.toml
-          cargo update --workspace --quiet
-          sed -i "0,/^## /s//## [$new] - $(date -u +%F)\n\n- Docs updated to Factorio $new.\n\n## /" CHANGELOG.md
-          cargo test --locked
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update docs to Factorio $new"
-          git tag "$new"
-          git push --atomic origin HEAD:main "refs/tags/$new"
-          echo "tag=$new" >> "$GITHUB_OUTPUT"
+        run: bash ci/update.sh
   release:
     needs: update
     if: needs.update.outputs.tag != ''
@@ -45,8 +31,6 @@ jobs:
     with:
       tag: ${{ needs.update.outputs.tag }}
   channels:
-    # Moves the `stable` and `experimental` tags along with Factorio's own channels.
-    # A version that becomes stable also stops being a pre-release and gets the "Latest" badge.
     needs: [update, release]
     if: ${{ !cancelled() && needs.update.result == 'success' && needs.release.result != 'failure' }}
     runs-on: ubuntu-latest
@@ -56,22 +40,4 @@ jobs:
           fetch-depth: 0
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          releases=$(curl -fsS --retry 3 https://factorio.com/api/latest-releases)
-          for channel in stable experimental; do
-            game=$(jq -er ".$channel.headless" <<< "$releases")
-            # newest build of that version: 2.1.28-1 beats 2.1.28
-            tag=$(git tag -l "$game" "$game-*" --sort=-v:refname | head -1)
-            if [ -z "$tag" ]; then echo "$channel: no release for $game, left alone"; continue; fi
-            if [ "$channel" = stable ] && [ "$(gh release view "$tag" --json isPrerelease -q .isPrerelease)" = true ]; then
-              gh release edit "$tag" --prerelease=false --latest
-              echo "$tag is stable now"
-            fi
-            commit=$(git rev-parse "$tag^{commit}")
-            if [ "$(git rev-parse -q --verify "refs/tags/$channel^{commit}" || true)" = "$commit" ]; then
-              echo "$channel: already at $tag"; continue
-            fi
-            git push -f origin "$commit:refs/tags/$channel"
-            echo "$channel -> $tag"
-          done
+        run: bash ci/channels.sh
